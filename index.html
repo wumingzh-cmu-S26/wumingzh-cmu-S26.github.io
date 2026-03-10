@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harry Zheng — Software Engineer + Physicist</title>
+  <meta name="description" content="Portfolio of Wuming (Harry) Zheng — MS Software Engineering @ CMU, BS CS + BA Physics @ Rochester. Production systems and energy physics." />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: rgba(0,229,160,0.25); }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg: #06080A;
+      --green: #00E5A0;
+      --red: #FF6B6B;
+      --blue: #5B8DEF;
+      --gold: #FFB830;
+      --purple: #E040FB;
+      --cyan: #80DEEA;
+      --text-dim: rgba(255,255,255,0.35);
+      --text-muted: rgba(255,255,255,0.2);
+      --border: rgba(255,255,255,0.05);
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 15px) scale(1.05); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes heroSlide {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.35; }
+    }
+
+    /* ─── NAV ─── */
+    .nav {
+      position: absolute; top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px clamp(24px, 6vw, 80px);
+      animation: fadeIn 1s ease 0.2s both;
+      z-index: 10;
+    }
+    .nav-left {
+      display: flex; align-items: center; gap: 10;
+    }
+    .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(0,229,160,0.5);
+    }
+    .nav-label {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.08em; color: rgba(255,255,255,0.3);
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-family: var(--sans); font-size: 13px;
+      color: rgba(255,255,255,0.3); text-decoration: none;
+      letter-spacing: 0.03em; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 clamp(24px, 6vw, 80px);
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute; top: 10%; right: 8%;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgba(0,229,160,0.08) 0%, rgba(224,64,251,0.04) 40%, transparent 70%);
+      filter: blur(40px); pointer-events: none;
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    #waveCanvas {
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 120px;
+      opacity: 0.6; pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 800px;
+      animation: heroSlide 1s ease 0.4s both;
+    }
+    .hero-tag {
+      font-family: var(--mono); font-size: 12px;
+      letter-spacing: 0.2em; color: var(--green); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 80px);
+      font-weight: 600; line-height: 1.0;
+    }
+    .grad-code {
+      background: linear-gradient(135deg, #00E5A0, #5B8DEF);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grad-energy {
+      background: linear-gradient(135deg, #FFB830, #E040FB);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc {
+      font-size: 16px; color: var(--text-dim);
+      line-height: 1.7; margin-top: 24px; max-width: 560px;
+    }
+    .hero-stats {
+      display: flex; gap: 24px; margin-top: 36px;
+      font-family: var(--mono); font-size: 11px;
+      color: var(--text-muted); letter-spacing: 0.06em;
+    }
+    .hero-stats .sep { color: rgba(255,255,255,0.1); }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      animation: fadeIn 1s ease 1.5s both;
+    }
+    .scroll-hint span {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.15em;
+      animation: scrollPulse 2.5s ease-in-out infinite;
+      color: rgba(255,255,255,0.15);
+    }
+    .scroll-line {
+      width: 1px; height: 28px;
+      background: linear-gradient(to bottom, rgba(0,229,160,0.3), transparent);
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-section {
+      padding: 80px clamp(24px, 6vw, 80px) 60px;
+    }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 40px; flex-wrap: wrap; gap: 20px;
+    }
+    .section-tag {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.2em; color: var(--green); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: 38px;
+      font-weight: 600; line-height: 1.1;
+    }
+    .filters { display: flex; gap: 6px; }
+    .filter-btn {
+      font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.08em; padding: 6px 14px;
+      border-radius: 4px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: transparent; color: rgba(255,255,255,0.3);
+      transition: all 0.3s;
+    }
+    .filter-btn.active {
+      border-color: rgba(0,229,160,0.4);
+      background: rgba(0,229,160,0.08);
+      color: var(--green);
+    }
+    .project-list {
+      border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+      background: rgba(255,255,255,0.01);
+    }
+
+    /* ─── PROJECT CARD ─── */
+    .project-card {
+      cursor: pointer; padding: 24px 28px;
+      border-left: 3px solid transparent;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:last-child { border-bottom: none; }
+    .project-card:hover { background: rgba(255,255,255,0.015); }
+    .project-card.expanded { border-left-color: var(--card-color); }
+    .card-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 8px;
+    }
+    .card-top-left { display: flex; align-items: center; gap: 10px; }
+    .domain-badge {
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; padding: 3px 10px; border-radius: 3px;
+    }
+    .card-org, .card-period {
+      font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    }
+    .card-title {
+      font-family: var(--serif); font-size: 24px;
+      font-weight: 600; color: rgba(255,255,255,0.8);
+      line-height: 1.2; margin: 6px 0 0 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card:hover .card-title { transform: translateX(4px); }
+    .project-card.expanded .card-title {
+      font-size: 28px; color: #fff; transform: none;
+    }
+    .card-summary {
+      font-size: 13.5px; color: var(--text-dim);
+      line-height: 1.6; margin: 8px 0 0 0;
+    }
+    .card-details {
+      max-height: 0; opacity: 0; overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card.expanded .card-details {
+      max-height: 500px; opacity: 1;
+    }
+    .detail-list { margin-top: 16px; padding-left: 2px; }
+    .detail-item {
+      display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start;
+    }
+    .detail-diamond { font-size: 8px; margin-top: 6px; flex-shrink: 0; }
+    .detail-text {
+      font-family: var(--sans); font-size: 13px;
+      color: rgba(255,255,255,0.5); line-height: 1.6;
+    }
+    .card-tags {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px;
+    }
+    .tag {
+      font-family: var(--mono); font-size: 10.5px;
+      padding: 3px 9px; border-radius: 3px;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-section {
+      padding: 60px clamp(24px, 6vw, 80px) 80px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      padding: 20px 22px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .skill-label {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.12em; font-weight: 600;
+    }
+    .skill-items {
+      font-size: 13.5px; color: rgba(255,255,255,0.4);
+      line-height: 1.7; margin-top: 8px;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      padding: 32px clamp(24px, 6vw, 80px);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+      font-family: var(--mono); font-size: 11px;
+      color: rgba(255,255,255,0.12);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .nav-links { gap: 16px; }
+      .hero-stats { flex-wrap: wrap; gap: 12px; }
+      .section-header { flex-direction: column; align-items: flex-start; }
+      .filters { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="orb"></div>
+    <canvas id="waveCanvas"></canvas>
+
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="nav-dot"></div>
+        <span class="nav-label">HARRY ZHENG</span>
+      </div>
+      <div class="nav-links">
+        <a href="https://github.com/wumingzh-cmu-S26" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/wuming-zheng-3b5969220" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:wumingzh@andrew.cmu.edu">Email</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <p class="hero-tag">SOFTWARE ENGINEER + PHYSICIST</p>
+      <h1 class="hero-title">
+        Where <span class="grad-code">code</span> meets <span class="grad-energy">energy.</span>
+      </h1>
+      <p class="hero-desc">
+        MS Software Engineering @ Carnegie Mellon. BS Computer Science + BA Physics @ Rochester.
+        I build production systems and study the physics of energy — from photovoltaic materials
+        to battery storage optimization.
+      </p>
+      <div class="hero-stats">
+        <span>CMU '27</span>
+        <span class="sep">|</span>
+        <span>GPA 3.89</span>
+        <span class="sep">|</span>
+        <span>SF + Pittsburgh</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── PROJECTS ─── -->
+  <section class="projects-section">
+    <div class="section-header">
+      <div>
+        <p class="section-tag">SELECTED WORK</p>
+        <h2 class="section-title">Projects & Research</h2>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="project-list" id="projectList"></div>
+  </section>
+
+  <!-- ─── SKILLS ─── -->
+  <section class="skills-section">
+    <p class="section-tag">TOOLKIT</p>
+    <h2 class="section-title" style="margin-bottom:32px">Technical Stack</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <span>wumingzh@andrew.cmu.edu</span>
+    <span>&copy; 2026 HARRY ZHENG</span>
+  </footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────
+const PROJECTS = [
+  {
+    id: "ai-platform",
+    title: "Conversational AI Platform",
+    org: "InnovaAI Tech",
+    period: "Summer 2025",
+    domain: "SWE",
+    color: "#00E5A0",
+    tags: ["FastAPI", "AWS ECS", "LangChain", "RAG", "Docker", "OpenTelemetry"],
+    summary: "Production-grade AI agent with personality-driven behavior, multi-modal interaction, and enterprise API integrations.",
+    details: [
+      "Deployed scalable microservices on async FastAPI with Pydantic validation, JWT auth, and circuit breakers on AWS ECS Fargate",
+      "Built hybrid RAG pipeline (BM25 + dense embeddings on FAISS/Chroma) with cross-encoder re-ranking — 35% latency reduction",
+      "Designed OpenTelemetry + CloudWatch monitoring for real-time observability across distributed services",
+      "Automated cross-platform workflows via OAuth 2.0 with Slack/Telegram bots, signed webhooks, and resilient retry logic",
+    ],
+  },
+  {
+    id: "deepfake",
+    title: "Face Forgery Detection System",
+    org: "RealAI Technology",
+    period: "Summer 2024",
+    domain: "ML",
+    color: "#FF6B6B",
+    tags: ["PyTorch", "ResNet-50", "GPU Inference", "AMP", "Java", "MySQL"],
+    summary: "Automated AI/ML video inference pipeline for law enforcement face verification — reduced manual workload by 80%.",
+    details: [
+      "Built GPU-accelerated frame extraction, face detection, and preprocessing pipeline for third-party verification",
+      "Fine-tuned ResNet-50 with Automatic Mixed Precision and augmentation — 95% test accuracy on deepfake classification",
+      "Developed adaptive threshold tuning with integrated precision/recall/latency metrics for production deployment",
+      "Designed modular PyTorch DataLoader with prefetching and pinned memory for high-throughput GPU training",
+    ],
+  },
+  {
+    id: "job-rec",
+    title: "Cloud Job Recommendation Engine",
+    org: "Personal Project",
+    period: "Spring 2025",
+    domain: "SWE",
+    color: "#5B8DEF",
+    tags: ["AWS", "Spring Boot", "React", "Redis", "TF-IDF", "OpenAI", "CI/CD"],
+    summary: "Cloud-native recommendation system on AWS with NLP-driven personalization — 20% engagement lift.",
+    details: [
+      "Designed RESTful architecture with Spring Boot backend and ReactJS frontend on AWS infrastructure",
+      "Integrated TF-IDF and OpenAI keyword extraction for personalized job matching",
+      "Optimized with Redis (ElastiCache) caching and Application Load Balancer for resilience and throughput",
+      "Implemented CI/CD via GitHub Actions with structured logging and monitoring automation",
+    ],
+  },
+  {
+    id: "photovoltaic",
+    title: "Photovoltaic Material Analysis",
+    org: "University of Rochester — Physics",
+    period: "2023 – 2025",
+    domain: "PHYSICS",
+    color: "#FFB830",
+    tags: ["Thermodynamics", "Quantum Mechanics", "Solar Cells", "Band Gap", "Spectral Analysis"],
+    summary: "Studied energy conversion efficiency in photovoltaic systems through semiconductor band gap modeling and spectral response analysis.",
+    details: [
+      "Analyzed photon absorption and electron-hole pair generation in crystalline silicon and thin-film solar cells",
+      "Applied quantum mechanical models to predict band gap energetics and carrier mobility across material compositions",
+      "Investigated temperature-dependent efficiency degradation using thermodynamic principles",
+      "Connected semiconductor physics fundamentals to real-world solar panel performance optimization",
+    ],
+  },
+  {
+    id: "astroparticle",
+    title: "Astroparticle Physics — Gravitational Waves & Supernovae",
+    org: "University of Rochester — Physics Research",
+    period: "Sept 2019 – Mar 2020",
+    domain: "PHYSICS",
+    color: "#E040FB",
+    tags: ["Matplotlib", "Sncosmo", "Jupyter", "NumPy", "DESI", "Data Visualization"],
+    summary: "Research assistant modeling gravitational wave events and supernovae classifications using computational physics and data visualization.",
+    details: [
+      "Performed data visualization for gravitational wave and supernovae research using Matplotlib, Sncosmo, and Jupyter Notebook",
+      "Computed 36 gravitational wave events from 2019 using angular and distance uncertainties",
+      "Automated light curve and spectral energy distribution generation pipelines using NumPy",
+      "Analyzed 75 supernovae across 10 subclasses from the 2019 Dark Energy Spectroscopic Instrument (DESI) dataset in Arizona",
+    ],
+  },
+  {
+    id: "ice-core",
+    title: "Ice Core Carbon Monoxide Isotope Research",
+    org: "University of Rochester — Environmental Science",
+    period: "2022 – 2023",
+    domain: "PHYSICS",
+    color: "#80DEEA",
+    tags: ["Stable Isotopes", "Mass Spectrometry", "Trace Gas Analysis", "Python", "Lab Research"],
+    summary: "Contributed to ice core research on carbon monoxide stable isotope measurements through daily laboratory experiments and analytical method development.",
+    details: [
+      "Carried out daily laboratory experiments supporting carbon monoxide stable isotope measurements in ice core samples",
+      "Processed ice core samples and isolated trace gases for downstream isotope analysis, ensuring consistency in procedures and data quality",
+      "Helped diagnose and resolve mass spectrometer issues, strengthening instrument uptime and measurement reliability",
+      "Worked alongside a PhD candidate whose Python-based analysis tools were used to interpret and visualize experimental data for thesis research",
+    ],
+  },
+];
+
+const SKILLS = [
+  { label: "Languages", items: "Python, Java, TypeScript, Scala, Go, SQL, C++, Swift", color: "#00E5A0" },
+  { label: "AI & ML", items: "PyTorch, Transformers, OpenAI, LangChain, RAG, Time Series, Optimization", color: "#FF6B6B" },
+  { label: "Cloud & Data", items: "AWS (ECS, Lambda, RDS), Kubernetes, Airflow, Spark, Hadoop, PostgreSQL", color: "#5B8DEF" },
+  { label: "Infrastructure", items: "FastAPI, Spring Boot, Docker, Linux, Git, CI/CD, OpenTelemetry", color: "#FFB830" },
+  { label: "Physics & Energy", items: "Thermodynamics, Fluid Dynamics, Photovoltaics, Battery Systems, Grid Optimization", color: "#E040FB" },
+];
+
+const FILTERS = ["ALL", "SWE", "ML", "PHYSICS"];
+
+// ─── STATE ───────────────────────────────────────────────────────────
+let currentFilter = "ALL";
+let expandedId = null;
+
+// ─── WAVE CANVAS ─────────────────────────────────────────────────────
+(function initWave() {
+  const canvas = document.getElementById("waveCanvas");
+  const ctx = canvas.getContext("2d");
+  let t = 0;
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = canvas.offsetWidth * dpr;
+    canvas.height = canvas.offsetHeight * dpr;
+    ctx.scale(dpr, dpr);
+    const w = canvas.offsetWidth;
+    const h = canvas.offsetHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    for (let wave = 0; wave < 3; wave++) {
+      ctx.beginPath();
+      const amp = 18 - wave * 4;
+      const freq = 0.008 + wave * 0.003;
+      const speed = 0.02 + wave * 0.008;
+      const yBase = h * 0.5 + wave * 14;
+      const alpha = 0.12 - wave * 0.03;
+
+      for (let x = 0; x <= w; x += 2) {
+        const y = yBase + Math.sin(x * freq + t * speed) * amp + Math.sin(x * freq * 2.3 + t * speed * 1.4) * (amp * 0.3);
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `rgba(0, 229, 160, ${alpha})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── RENDER FILTERS ──────────────────────────────────────────────────
+function renderFilters() {
+  const el = document.getElementById("filters");
+  el.innerHTML = FILTERS.map(f =>
+    `<button class="filter-btn${f === currentFilter ? " active" : ""}" data-filter="${f}">${f}</button>`
+  ).join("");
+
+  el.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      expandedId = null;
+      renderFilters();
+      renderProjects();
+    });
+  });
+}
+
+// ─── RENDER PROJECTS ─────────────────────────────────────────────────
+function renderProjects() {
+  const list = document.getElementById("projectList");
+  const filtered = currentFilter === "ALL"
+    ? PROJECTS
+    : PROJECTS.filter(p => p.domain === currentFilter);
+
+  list.innerHTML = filtered.map(p => {
+    const isExp = expandedId === p.id;
+    return `
+      <div class="project-card${isExp ? " expanded" : ""}"
+           style="--card-color:${p.color};${isExp ? `background:linear-gradient(135deg,${p.color}08,${p.color}03);border-left-color:${p.color}` : ""}"
+           data-id="${p.id}">
+        <div class="card-top">
+          <div class="card-top-left">
+            <span class="domain-badge" style="background:${p.color}15;border:1px solid ${p.color}30;color:${p.color}">${p.domain}</span>
+            <span class="card-org">${p.org}</span>
+          </div>
+          <span class="card-period">${p.period}</span>
+        </div>
+        <h3 class="card-title">${p.title}</h3>
+        <p class="card-summary">${p.summary}</p>
+        <div class="card-details">
+          <div class="detail-list">
+            ${p.details.map(d => `
+              <div class="detail-item">
+                <span class="detail-diamond" style="color:${p.color}">&#9670;</span>
+                <span class="detail-text">${d}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="card-tags">
+            ${p.tags.map(t => `
+              <span class="tag" style="background:${p.color}10;border:1px solid ${p.color}20;color:${p.color}CC">${t}</span>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const id = card.dataset.id;
+      expandedId = expandedId === id ? null : id;
+      renderProjects();
+    });
+  });
+}
+
+// ─── RENDER SKILLS ───────────────────────────────────────────────────
+function renderSkills() {
+  const grid = document.getElementById("skillsGrid");
+  grid.innerHTML = SKILLS.map(s => `
+    <div class="skill-card" style="background:linear-gradient(135deg,${s.color}05,transparent)">
+      <span class="skill-label" style="color:${s.color}">${s.label.toUpperCase()}</span>
+      <p class="skill-items">${s.items}</p>
+    </div>
+  `).join("");
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────
+renderFilters();
+renderProjects();
+renderSkills();
+</script>
+</body>
+</html>
